@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinical Interview Simulator</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- WELCOME SCREEN -->
+    <section id="screen-welcome" class="screen active">
+      <div class="welcome-container">
+        <h1>Clinical Interview Simulator</h1>
+        <p class="welcome-subtitle">Practice your diagnostic interviewing skills with realistic patient encounters</p>
+        <div class="welcome-description">
+          <p>Your role:</p>
+          <p>You are a clinical practitioner conducting intake interviews. Four new patients are in your waiting room, each presenting with different concerns. Your job is to <strong>interview each patient, gather information, and arrive at a diagnosis</strong>.</p>
+          <p style="margin-top: 0.75rem;">How it works:</p>
+          <ul>
+            <li>Select a patient to begin their interview</li>
+            <li>Each turn, you'll choose from several possible questions or responses — some are more effective than others</li>
+            <li>Pay attention to what the patient tells you: their words, emotions, and experiences are your clinical evidence</li>
+            <li>After the interview, you'll select a diagnosis, identify relevant DSM-5 criteria, and rate the patient on the 6 D's of abnormality</li>
+            <li>You'll receive a detailed summary of your performance after each patient</li>
+          </ul>
+          <p style="margin-top: 0.75rem; color: #5b7a6d; font-size: 0.9rem;">Tip: Good clinicians start broad, build rapport, and let the patient tell their story before narrowing in on specifics.</p>
+        </div>
+        <button id="btn-start" class="btn btn-primary btn-large">Begin Your Clinic Day</button>
+      </div>
+    </section>
+
+    <!-- WAITING ROOM -->
+    <section id="screen-waiting-room" class="screen">
+      <div class="screen-header">
+        <h2>Waiting Room</h2>
+        <p class="screen-subtitle">Welcome! You are a therapist with a busy day ahead of you. You have 4 new patients. You are performing a modified version of an intake interview and initial assessment, with the goal of reaching a possible diagnosis for each patient. Good luck!</p>
+      </div>
+      <div id="patient-cards" class="patient-cards-grid"></div>
+      <div class="waiting-room-footer">
+        <div id="progress-summary" class="progress-summary"></div>
+        <button id="btn-reset" class="btn btn-secondary btn-small">Reset All Progress</button>
+      </div>
+    </section>
+
+    <!-- INTERVIEW -->
+    <section id="screen-interview" class="screen">
+      <div class="interview-header">
+        <div class="patient-info-bar">
+          <button id="btn-back-to-waiting" class="btn btn-secondary btn-small">Back to Waiting Room</button>
+          <span id="interview-patient-name" class="patient-name-label"></span>
+          <span id="interview-turn-counter" class="turn-counter"></span>
+        </div>
+        <button id="btn-ready-diagnose" class="btn btn-accent" style="display:none;">Ready to Diagnose</button>
+      </div>
+      <div id="interview-history" class="interview-history"></div>
+      <div id="interview-options" class="interview-options"></div>
+    </section>
+
+    <!-- DIAGNOSIS STEP 1: Pick Diagnosis -->
+    <section id="screen-diagnosis" class="screen">
+      <div class="screen-header">
+        <h2>Diagnostic Formulation</h2>
+        <p class="screen-subtitle">Based on your interview with <span id="diag-patient-name"></span>, select the most appropriate diagnosis.</p>
+      </div>
+      <div id="diagnosis-options" class="diagnosis-grid"></div>
+      <div class="screen-nav-buttons"></div>
+    </section>
+
+    <!-- DIAGNOSIS STEP 2: DSM Criteria Checklist -->
+    <section id="screen-criteria" class="screen">
+      <div class="screen-header">
+        <h2>DSM-5 Diagnostic Criteria</h2>
+        <p class="screen-subtitle">For <span id="criteria-diagnosis-name"></span>, check all criteria you believe apply to <span id="criteria-patient-name"></span>.</p>
+      </div>
+      <div id="criteria-checklist" class="criteria-checklist"></div>
+      <div class="screen-nav-buttons">
+        <button id="btn-criteria-back" class="btn btn-secondary">Back to Diagnosis</button>
+        <button id="btn-criteria-submit" class="btn btn-primary">Continue to Dimensional Assessment</button>
+      </div>
+    </section>
+
+    <!-- DIAGNOSIS STEP 3: 6 D's Rating -->
+    <section id="screen-dimensions" class="screen">
+      <div class="screen-header">
+        <h2>Dimensional Assessment: The 6 D's</h2>
+        <p class="screen-subtitle">Consider how <span id="dimensions-patient-name"></span> fits each of the 6 D's based on what you learned in the interview. There isn't always one "right" answer here — reasonable clinicians can disagree. Use your best clinical judgment and what the patient shared with you to make your ratings.</p>
+      </div>
+      <div id="dimensions-form" class="dimensions-form"></div>
+      <div class="screen-nav-buttons">
+        <button id="btn-dimensions-back" class="btn btn-secondary">Back to Criteria</button>
+        <button id="btn-dimensions-submit" class="btn btn-primary">Submit Assessment</button>
+      </div>
+    </section>
+
+    <!-- SUMMARY -->
+    <section id="screen-summary" class="screen">
+      <div class="screen-header">
+        <h2>Assessment Summary</h2>
+        <p class="screen-subtitle">Here's how you did with <span id="summary-patient-name"></span>.</p>
+      </div>
+      <div id="summary-content" class="summary-content"></div>
+      <button id="btn-back-waiting" class="btn btn-primary">Return to Waiting Room</button>
+    </section>
+  </div>
+
+  <!-- Scripts loaded as modules -->
+  <script src="js/data/patients.js"></script>
+  <script src="js/data/mariah.js"></script>
+  <script src="js/data/liam.js"></script>
+  <script src="js/data/sophia.js"></script>
+  <script src="js/data/adnan.js"></script>
+  <script src="js/data/diagnoses.js"></script>
+  <script src="js/data/dsm-criteria.js"></script>
+  <script src="js/data/dimensions.js"></script>
+  <script src="js/utils/conditions.js"></script>
+  <script src="js/utils/scoring.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/screens/waitingRoom.js"></script>
+  <script src="js/screens/interview.js"></script>
+  <script src="js/screens/diagnosis.js"></script>
+  <script src="js/screens/criteria.js"></script>
+  <script src="js/screens/dimensions.js"></script>
+  <script src="js/screens/summary.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
